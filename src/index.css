@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy-950: #0b0f19;
+  --color-brand-navy-900: #0f172a;
+  --color-brand-navy-800: #1e293b;
+  --color-brand-navy-700: #334155;
+  --color-brand-navy-600: #475569;
+  --color-brand-navy-500: #64748b;
+  --color-brand-navy-400: #94a3b8;
+  --color-brand-navy-300: #cbd5e1;
+  --color-brand-navy-200: #e2e8f0;
+  --color-brand-navy-100: #f1f5f9;
+  --color-brand-navy-50: #f8fafc;
+  
+  --color-academic-accent: #0284c7; /* Subtle sky blue accent for active elements/links */
+  --color-academic-accent-hover: #0369a1;
+  --color-academic-gold: #b45309; /* Soft amber/gold for alerts, solved examples, or callouts */
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-brand-navy-50 text-brand-navy-800 antialiased selection:bg-brand-navy-100;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-brand-navy-900 tracking-tight;
+  }
+}
+
+/* Custom scrollbars that look neat and professional */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-navy-700/20 rounded-full hover:bg-brand-navy-700/40 transition-colors;
+}
+
+/* Fluid flow keyframe animation for SVGs */
+@keyframes flow-offset {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.animate-fluid-flow {
+  stroke-dasharray: 8 6;
+  animation: flow-offset 2s linear infinite;
+}
+
+/* Pulsing effect for active areas */
+@keyframes fluid-pulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-fluid-pulse {
+  animation: fluid-pulse 2.5s ease-in-out infinite;
+}
+
+/* Page transition entry */
+.fade-in {
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Visually Hidden utility for screen-reader only elements */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
